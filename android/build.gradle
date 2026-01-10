@@ -1,23 +1,20 @@
 buildscript {
     ext {
-        buildToolsVersion = "34.0.0"
-        minSdkVersion = 23
+        buildToolsVersion = "35.0.0"
+        minSdkVersion = 24  
         compileSdkVersion = 36
         targetSdkVersion = 36
-        ndkVersion = "26.1.10909125"
-       // kotlinVersion = "1.9.24"
-        kotlinVersion = "1.8.0"
+        ndkVersion = "27.2.12479018" 
+        kotlinVersion = "1.9.24"
     }
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-         classpath("com.android.tools.build:gradle")
+         classpath("com.android.tools.build:gradle:8.6.0")
         classpath("com.facebook.react:react-native-gradle-plugin")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
-     //   classpath("com.google.gms:google-services:4.3.15") // ✅ Add this line
-         //classpath("com.android.tools.build:gradle:8.2.0")
 
     }
 }
@@ -28,11 +25,11 @@ allprojects {
         google()
         mavenCentral()
         maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
-        maven { url 'https://www.jitpack.io' }  // Ensure it's added here as well
-          maven {
-         // react-native-background-fetch
-         url("${project(':react-native-background-fetch').projectDir}/libs")
-         }
+        maven { url 'https://www.jitpack.io' }
+        maven {
+            // react-native-background-fetch
+            url("${rootProject.projectDir}/../node_modules/react-native-background-fetch/android/libs")
+        }
     }
     configurations.all {
         resolutionStrategy {

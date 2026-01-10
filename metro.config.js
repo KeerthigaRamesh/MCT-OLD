@@ -14,9 +14,7 @@ const defaultConfig = getDefaultConfig(__dirname);
 const { assetExts, sourceExts } = defaultConfig.resolver;
 const config = {
     transformer: {
-      babelTransformerPath: require.resolve(
-        "react-native-svg-transformer/react-native"
-      )
+      babelTransformerPath: require.resolve("react-native-svg-transformer")
     },
     resolver: {
       assetExts: assetExts.filter((ext) => ext !== "svg"),

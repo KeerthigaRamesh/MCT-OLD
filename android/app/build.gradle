@@ -69,9 +69,12 @@ android {
         }
     }
     packagingOptions {
-       pickFirst 'lib/arm64-v8a/libjsc.so'
+        pickFirst 'lib/arm64-v8a/libjsc.so'
         pickFirst 'lib/arm64-v8a/libc++_shared.so'
-      }
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
 
     /* Enable manual Apk   splits {
         abi {
